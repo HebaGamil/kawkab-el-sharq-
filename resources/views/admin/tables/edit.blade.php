@@ -7,14 +7,18 @@
 <style>
     .table-edit-page {
         direction: rtl;
+        width: 100%;
         max-width: 900px;
+        min-width: 0;
         margin: 0 auto;
+        box-sizing: border-box;
     }
 
     /* ================= HEADER ================= */
 
     .page-header {
         margin-bottom: 25px;
+        min-width: 0;
     }
 
     .back-link {
@@ -43,17 +47,21 @@
         margin: 8px 0 0;
         color: #6D5147;
         font-size: 15px;
+        overflow-wrap: anywhere;
     }
 
     /* ================= ERROR ================= */
 
     .error-box {
+        width: 100%;
+        min-width: 0;
         background: #F7E2E0;
         border: 1px solid #E5B8B4;
         color: #A84B45;
         border-radius: 14px;
         padding: 16px 20px;
         margin-bottom: 22px;
+        box-sizing: border-box;
     }
 
     .error-box-title {
@@ -69,20 +77,25 @@
     .error-box li {
         margin-bottom: 4px;
         font-size: 14px;
+        overflow-wrap: anywhere;
     }
 
     /* ================= FORM CARD ================= */
 
     .form-card {
+        width: 100%;
+        min-width: 0;
         background: #F8F4F0;
         border: 1px solid #E7DDD0;
         border-radius: 18px;
         padding: 30px;
         box-shadow: 0 8px 25px rgba(62, 39, 35, 0.06);
+        box-sizing: border-box;
     }
 
     .form-group {
         margin-bottom: 24px;
+        min-width: 0;
     }
 
     .form-label {
@@ -94,7 +107,10 @@
     }
 
     .form-input {
+        display: block;
         width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
         padding: 13px 14px;
         border: 1px solid #D8CBBE;
         border-radius: 11px;
@@ -115,6 +131,7 @@
         margin: 8px 0 0;
         color: #806F63;
         font-size: 13px;
+        line-height: 1.7;
     }
 
     /* ================= CHECKBOX ================= */
@@ -127,6 +144,7 @@
         border: 1px solid #E7DDD0;
         border-radius: 12px;
         padding: 15px 16px;
+        min-width: 0;
     }
 
     .active-box input {
@@ -134,6 +152,7 @@
         height: 19px;
         accent-color: #8B5E34;
         cursor: pointer;
+        flex-shrink: 0;
     }
 
     .active-box label {
@@ -150,10 +169,13 @@
         display: flex;
         gap: 12px;
         margin-top: 30px;
+        min-width: 0;
     }
 
     .btn {
         flex: 1;
+        min-width: 0;
+        box-sizing: border-box;
         border: none;
         border-radius: 11px;
         padding: 14px 20px;
@@ -185,26 +207,164 @@
         background: #DDD0C0;
     }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= TABLET ================= */
+
+    @media (max-width: 900px) {
+
+        .table-edit-page {
+            padding: 0 15px;
+        }
+
+        .form-card {
+            padding: 25px;
+        }
+
+    }
+
+    /* ================= MOBILE ================= */
 
     @media (max-width: 600px) {
 
-        .form-card {
-            padding: 22px 18px;
+        .table-edit-page {
+            padding: 0 10px;
+        }
+
+        .page-header {
+            margin-bottom: 20px;
+        }
+
+        .back-link {
+            font-size: 13px;
+            margin-bottom: 15px;
         }
 
         .page-title {
             font-size: 25px;
         }
 
+        .page-subtitle {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            padding: 22px 18px;
+            border-radius: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-input {
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .active-box {
+            padding: 13px;
+        }
+
         .buttons {
             flex-direction: column;
+            gap: 10px;
+            margin-top: 25px;
         }
 
         .btn {
             width: 100%;
+            flex: none;
+            padding: 13px 15px;
+            font-size: 14px;
         }
+
+        .error-box {
+            padding: 14px 16px;
+        }
+
     }
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 400px) {
+
+        .table-edit-page {
+            padding: 0 7px;
+        }
+
+        .page-title {
+            font-size: 22px;
+        }
+
+        .page-subtitle {
+            font-size: 12px;
+        }
+
+        .form-card {
+            padding: 17px 13px;
+            border-radius: 14px;
+        }
+
+        .form-label,
+        .active-box label {
+            font-size: 13px;
+        }
+
+        .form-help {
+            font-size: 12px;
+        }
+
+        .form-input {
+            padding: 11px;
+            font-size: 13px;
+        }
+
+        .active-box {
+            gap: 9px;
+            padding: 12px;
+        }
+
+        .btn {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .error-box {
+            padding: 12px;
+        }
+
+        .error-box li {
+            font-size: 12px;
+        }
+
+    }
+
+    /* ================= VERY SMALL MOBILE ================= */
+
+    @media (max-width: 320px) {
+
+        .table-edit-page {
+            padding: 0 5px;
+        }
+
+        .form-card {
+            padding: 14px 10px;
+        }
+
+        .page-title {
+            font-size: 20px;
+        }
+
+        .back-link {
+            font-size: 12px;
+        }
+
+        .active-box {
+            gap: 7px;
+        }
+
+    }
+
 </style>
 
 

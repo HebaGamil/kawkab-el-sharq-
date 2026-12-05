@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('page-title', 'إدارة الطلبات')
@@ -93,6 +94,209 @@
     .filter-inactive:hover {
         background: #E3D6CA;
     }
+
+    /* ================= TABLET ================= */
+
+    @media (max-width: 1000px) {
+
+        .orders-page {
+            padding: 8px;
+        }
+
+        .orders-card {
+            min-width: 0;
+        }
+
+        .stat-card {
+            min-width: 0;
+        }
+
+        .orders-table {
+            max-width: 100%;
+        }
+
+        .orders-table table {
+            min-width: 850px;
+        }
+
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 750px) {
+
+        .orders-page {
+            padding: 7px;
+            min-height: auto;
+        }
+
+        .orders-card {
+            padding: 18px;
+        }
+
+        .orders-page h1 {
+            font-size: 25px;
+            line-height: 1.5;
+        }
+
+        .orders-page .orders-subtitle {
+            line-height: 1.7;
+        }
+
+        .orders-page .btn-brown {
+            width: 100%;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .orders-page .flex.items-center.gap-3 {
+            flex-wrap: wrap;
+        }
+
+        .orders-page .filter-button {
+            text-align: center;
+            flex: 1 1 auto;
+            min-width: fit-content;
+        }
+
+        .orders-page .overflow-x-auto {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .orders-table table {
+            min-width: 850px;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 14px 12px;
+        }
+
+        .orders-page .stat-card {
+            padding: 16px;
+        }
+
+        .orders-page .stat-card .text-3xl {
+            font-size: 26px;
+        }
+
+        .orders-page .rounded-3xl {
+            border-radius: 18px;
+        }
+
+    }
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 480px) {
+
+        .orders-page {
+            padding: 5px;
+        }
+
+        .orders-card {
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .orders-page h1 {
+            font-size: 21px;
+        }
+
+        .orders-page .orders-title {
+            overflow-wrap: anywhere;
+        }
+
+        .orders-page .w-14.h-14 {
+            width: 46px;
+            height: 46px;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .orders-page .flex.items-center.gap-4 {
+            gap: 10px;
+        }
+
+        .orders-page .stat-card {
+            padding: 14px;
+        }
+
+        .orders-page .stat-card .w-12.h-12 {
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .orders-page .stat-card .text-3xl {
+            font-size: 23px;
+        }
+
+        .orders-page .filter-button {
+            padding: 9px 12px;
+            font-size: 12px;
+        }
+
+        .orders-page .overflow-x-auto {
+            max-width: 100%;
+        }
+
+        .orders-table table {
+            min-width: 820px;
+        }
+
+        .orders-page .px-6.py-16 {
+            padding: 40px 16px;
+        }
+
+        .orders-page .px-5.py-4 {
+            padding: 12px;
+        }
+
+    }
+
+    /* ================= EXTRA SMALL MOBILE ================= */
+
+    @media (max-width: 360px) {
+
+        .orders-page {
+            padding: 4px;
+        }
+
+        .orders-card {
+            padding: 11px;
+        }
+
+        .orders-page h1 {
+            font-size: 19px;
+        }
+
+        .orders-page .orders-subtitle {
+            font-size: 12px;
+        }
+
+        .orders-page .stat-card {
+            padding: 11px;
+        }
+
+        .orders-page .stat-card .text-3xl {
+            font-size: 21px;
+        }
+
+        .orders-page .filter-button {
+            padding: 8px 10px;
+            font-size: 11px;
+        }
+
+        .orders-page .btn-brown {
+            padding: 11px 14px;
+            font-size: 13px;
+        }
+
+    }
+
 </style>
 
 

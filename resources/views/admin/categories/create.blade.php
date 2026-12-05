@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('page-title', 'إضافة تصنيف جديد')
@@ -8,7 +9,13 @@
     .category-create-page {
         direction: rtl;
         max-width: 900px;
+        width: 100%;
+        min-width: 0;
         margin: 0 auto;
+    }
+
+    .category-create-page * {
+        box-sizing: border-box;
     }
 
     .page-header {
@@ -36,6 +43,8 @@
         padding: 35px;
         border: 1px solid #E7DDD0;
         box-shadow: 0 8px 25px rgba(62, 39, 35, 0.06);
+        min-width: 0;
+        width: 100%;
     }
 
     .form-title {
@@ -49,10 +58,12 @@
         margin: 0 0 30px;
         color: #6D5147;
         font-size: 15px;
+        line-height: 1.7;
     }
 
     .form-group {
         margin-bottom: 23px;
+        min-width: 0;
     }
 
     .form-label {
@@ -70,6 +81,7 @@
     .form-input,
     .form-textarea {
         width: 100%;
+        max-width: 100%;
         border: 1px solid #D8CBBE;
         border-radius: 11px;
         padding: 13px 14px;
@@ -105,6 +117,7 @@
         border: 1px solid #E7DDD0;
         border-radius: 11px;
         padding: 14px 16px;
+        min-width: 0;
     }
 
     .checkbox-box input {
@@ -112,6 +125,7 @@
         height: 18px;
         accent-color: #8B5E34;
         cursor: pointer;
+        flex-shrink: 0;
     }
 
     .checkbox-box label {
@@ -125,6 +139,7 @@
         color: #A84B45;
         font-size: 13px;
         margin-top: 7px;
+        overflow-wrap: anywhere;
     }
 
     .buttons {
@@ -168,23 +183,157 @@
         background: #DDD0C0;
     }
 
+    /* ============================= */
+    /* RESPONSIVE - TABLET */
+    /* ============================= */
+
+    @media (max-width: 900px) {
+
+        .category-create-page {
+            max-width: 100%;
+        }
+
+        .form-card {
+            padding: 30px;
+        }
+
+    }
+
+    /* ============================= */
+    /* RESPONSIVE - MOBILE */
+    /* ============================= */
+
     @media (max-width: 600px) {
+
+        .category-create-page {
+            padding: 0;
+        }
+
+        .page-header {
+            margin-bottom: 18px;
+        }
+
+        .back-link {
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
         .form-card {
             padding: 25px 20px;
+            border-radius: 14px;
         }
 
         .form-title {
             font-size: 24px;
         }
 
+        .form-subtitle {
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-size: 13px;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .form-textarea {
+            min-height: 110px;
+        }
+
+        .checkbox-box {
+            padding: 12px;
+        }
+
+        .checkbox-box label {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
         .buttons {
             flex-direction: column;
             align-items: stretch;
+            gap: 10px;
+            margin-top: 25px;
         }
 
         .btn {
             width: 100%;
+            padding: 12px 18px;
+            font-size: 14px;
         }
+
+    }
+
+    /* ============================= */
+    /* RESPONSIVE - SMALL MOBILE */
+    /* ============================= */
+
+    @media (max-width: 400px) {
+
+        .form-card {
+            padding: 20px 15px;
+            border-radius: 12px;
+        }
+
+        .form-title {
+            font-size: 21px;
+        }
+
+        .form-subtitle {
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .form-input,
+        .form-textarea {
+            padding: 11px;
+            font-size: 13px;
+        }
+
+        .checkbox-box {
+            gap: 8px;
+            padding: 11px;
+        }
+
+        .checkbox-box label {
+            font-size: 12px;
+        }
+
+        .btn {
+            padding: 11px 15px;
+            font-size: 13px;
+        }
+
+    }
+
+    /* ============================= */
+    /* RESPONSIVE - EXTRA SMALL */
+    /* ============================= */
+
+    @media (max-width: 320px) {
+
+        .form-card {
+            padding: 17px 12px;
+        }
+
+        .form-title {
+            font-size: 19px;
+        }
+
+        .back-link {
+            font-size: 12px;
+        }
+
     }
 </style>
 

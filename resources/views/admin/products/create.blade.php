@@ -13,11 +13,15 @@
         background: #C8B6A6;
         min-height: calc(100vh - 80px);
         padding: 10px;
+        box-sizing: border-box;
+        min-width: 0;
     }
 
     .product-card {
         background: #F8F4F0;
         border: 1px solid rgba(62, 39, 35, .08);
+        min-width: 0;
+        box-sizing: border-box;
     }
 
     .product-title {
@@ -30,6 +34,7 @@
 
     .form-group {
         margin-bottom: 22px;
+        min-width: 0;
     }
 
     .form-label {
@@ -46,6 +51,8 @@
 
     .input-style {
         width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
         border: 1px solid #DCCFC3;
         border-radius: 14px;
         background: #FFFDF9;
@@ -98,6 +105,8 @@
         background: #F2EAE3;
         border: 1px solid #E2D5C9;
         border-radius: 20px;
+        box-sizing: border-box;
+        min-width: 0;
     }
 
     .ingredients-header {
@@ -142,7 +151,7 @@
 
     .ingredient-row {
         display: grid;
-        grid-template-columns: 1fr 180px 45px;
+        grid-template-columns: minmax(0, 1fr) 180px 45px;
         gap: 12px;
         align-items: end;
         background: #FFFDF9;
@@ -150,6 +159,12 @@
         border-radius: 14px;
         padding: 15px;
         margin-bottom: 12px;
+        box-sizing: border-box;
+        min-width: 0;
+    }
+
+    .ingredient-field {
+        min-width: 0;
     }
 
     .ingredient-field label {
@@ -193,6 +208,7 @@
         background: #E9DED3;
         border: 1px solid #DCCFC3;
         border-radius: 15px;
+        box-sizing: border-box;
     }
 
     .checkbox-group {
@@ -205,6 +221,7 @@
         width: 18px;
         height: 18px;
         accent-color: #3E2723;
+        flex-shrink: 0;
     }
 
     .checkbox-group label {
@@ -269,36 +286,252 @@
         color: #6D5147;
     }
 
+    /* ============================= */
+    /* RESPONSIVE - TABLETS */
+    /* ============================= */
+
+    @media (max-width: 900px) {
+
+        .product-create-page {
+            padding: 8px;
+        }
+
+        .product-card {
+            padding: 22px !important;
+        }
+
+        .ingredients-section {
+            padding: 20px;
+        }
+
+        .ingredient-row {
+            grid-template-columns: minmax(0, 1fr) 150px 42px;
+            gap: 10px;
+        }
+
+    }
+
+    /* ============================= */
+    /* RESPONSIVE - MOBILE */
+    /* ============================= */
+
     @media (max-width: 650px) {
 
         .product-create-page {
             padding: 5px;
         }
 
+        .product-card {
+            padding: 16px !important;
+            border-radius: 20px;
+        }
+
+        .product-card .flex.items-center.gap-4.mb-8 {
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 19px;
+        }
+
+        .product-title {
+            font-size: 23px !important;
+            line-height: 1.5;
+        }
+
+        .product-subtitle {
+            font-size: 12px !important;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .input-style {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .ingredients-section {
+            margin-top: 22px;
+            padding: 15px;
+            border-radius: 16px;
+        }
+
         .ingredients-header {
             align-items: flex-start;
             flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .ingredients-title {
+            font-size: 17px;
+        }
+
+        .ingredients-description {
+            font-size: 12px;
         }
 
         .add-ingredient-btn {
             width: 100%;
+            padding: 12px;
         }
 
         .ingredient-row {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 12px;
+            padding: 13px;
+        }
+
+        .ingredient-field {
+            width: 100%;
         }
 
         .remove-ingredient-btn {
             width: 100%;
+            height: 40px;
+        }
+
+        .empty-ingredients {
+            padding: 18px 10px;
+            font-size: 12px;
+        }
+
+        .availability-box {
+            margin-top: 20px;
+            padding: 14px;
+        }
+
+        .checkbox-group label {
+            font-size: 13px;
         }
 
         .buttons {
             flex-direction: column;
+            gap: 10px;
+            margin-top: 22px;
         }
 
         .save-btn,
         .cancel-btn {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
             text-align: center;
+            padding: 13px 15px;
+        }
+
+        .back-btn {
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+    }
+
+    /* ============================= */
+    /* RESPONSIVE - SMALL MOBILE */
+    /* ============================= */
+
+    @media (max-width: 480px) {
+
+        .product-create-page {
+            padding: 3px;
+        }
+
+        .product-card {
+            padding: 13px !important;
+        }
+
+        .product-title {
+            font-size: 20px !important;
+        }
+
+        .section-icon {
+            width: 36px;
+            height: 36px;
+            font-size: 17px;
+        }
+
+        .form-label {
+            font-size: 13px;
+        }
+
+        .input-style {
+            padding: 11px;
+            font-size: 13px;
+            border-radius: 11px;
+        }
+
+        .ingredients-section {
+            padding: 12px;
+            margin-top: 18px;
+        }
+
+        .ingredient-row {
+            padding: 11px;
+            gap: 10px;
+        }
+
+        .availability-box {
+            padding: 12px;
+        }
+
+        .error {
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .hint {
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+    }
+
+    /* ============================= */
+    /* RESPONSIVE - EXTRA SMALL */
+    /* ============================= */
+
+    @media (max-width: 360px) {
+
+        .product-card {
+            padding: 10px !important;
+        }
+
+        .product-title {
+            font-size: 18px !important;
+        }
+
+        .product-subtitle {
+            font-size: 11px !important;
+        }
+
+        .ingredients-section {
+            padding: 10px;
+        }
+
+        .ingredients-title {
+            font-size: 15px;
+        }
+
+        .ingredients-description {
+            font-size: 11px;
+        }
+
+        .back-btn {
+            font-size: 12px;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            font-size: 13px;
+            padding: 12px;
         }
 
     }

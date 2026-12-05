@@ -7,6 +7,7 @@
 <style>
     .products-page {
         width: 100%;
+        min-width: 0;
     }
 
     .products-header {
@@ -62,10 +63,13 @@
         border-radius: 16px;
         box-shadow: 0 5px 18px rgba(59,42,34,.05);
         overflow: hidden;
+        min-width: 0;
     }
 
     .products-table-wrapper {
+        width: 100%;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .products-table {
@@ -217,21 +221,190 @@
         margin: 0 0 20px;
     }
 
+    /* ================= TABLET ================= */
+
+    @media (max-width: 1000px) {
+
+        .products-page {
+            min-width: 0;
+        }
+
+        .products-header {
+            gap: 15px;
+        }
+
+        .products-table-wrapper {
+            max-width: 100%;
+        }
+
+        .products-empty {
+            padding: 45px 18px;
+        }
+
+    }
+
+    /* ================= MOBILE ================= */
+
     @media (max-width: 700px) {
 
         .products-header {
             flex-direction: column;
             align-items: stretch;
-        }
-
-        .add-product-btn {
-            text-align: center;
+            gap: 15px;
+            margin-bottom: 20px;
         }
 
         .products-title h1 {
             font-size: 24px;
         }
+
+        .products-title p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .add-product-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .products-success {
+            padding: 12px 14px;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .products-card {
+            border-radius: 13px;
+        }
+
+        .products-table-wrapper {
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .products-table {
+            min-width: 950px;
+        }
+
+        .products-table th {
+            padding: 13px 12px;
+            font-size: 13px;
+        }
+
+        .products-table td {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .products-empty {
+            padding: 40px 15px;
+        }
+
+        .products-empty-icon {
+            font-size: 42px;
+        }
+
+        .products-empty h3 {
+            font-size: 17px;
+        }
+
+        .products-empty p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
     }
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 480px) {
+
+        .products-title h1 {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .products-title p {
+            font-size: 13px;
+        }
+
+        .add-product-btn {
+            padding: 11px 14px;
+            font-size: 14px;
+        }
+
+        .products-success {
+            padding: 11px 12px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .products-card {
+            border-radius: 11px;
+        }
+
+        .products-table {
+            min-width: 950px;
+        }
+
+        .products-empty {
+            padding: 35px 12px;
+        }
+
+        .products-empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .products-empty h3 {
+            font-size: 16px;
+        }
+
+        .products-empty p {
+            font-size: 12px;
+        }
+
+        .products-empty .add-product-btn {
+            max-width: 100%;
+        }
+
+    }
+
+    /* ================= EXTRA SMALL MOBILE ================= */
+
+    @media (max-width: 360px) {
+
+        .products-title h1 {
+            font-size: 20px;
+        }
+
+        .products-title p {
+            font-size: 12px;
+        }
+
+        .add-product-btn {
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+
+        .products-success {
+            padding: 10px;
+            font-size: 11px;
+        }
+
+        .products-empty {
+            padding: 30px 10px;
+        }
+
+        .products-empty h3 {
+            font-size: 15px;
+        }
+
+    }
+
 </style>
 
 

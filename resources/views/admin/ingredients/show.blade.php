@@ -4,14 +4,145 @@
 
 @section('content')
 
-    <div style="
+<style>
+    .ingredient-show-page {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .ingredient-show-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 15px;
         margin-bottom: 25px;
         flex-wrap: wrap;
-    ">
+        min-width: 0;
+    }
+
+    .ingredient-show-header > div:first-child {
+        min-width: 0;
+    }
+
+    .ingredient-show-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .ingredient-show-actions a {
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .ingredient-show-products {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .ingredient-show-product {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 15px;
+        background: #f6f0e7;
+        border-radius: 10px;
+        min-width: 0;
+    }
+
+    .ingredient-show-product > div {
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .ingredient-show-product a {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    @media (max-width: 1000px) {
+        .ingredient-show-page .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 700px) {
+        .ingredient-show-header {
+            align-items: flex-start;
+        }
+
+        .ingredient-show-header h1 {
+            font-size: 24px !important;
+        }
+
+        .ingredient-show-actions {
+            gap: 8px;
+        }
+
+        .ingredient-show-actions a {
+            padding: 10px 14px !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .ingredient-show-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .ingredient-show-header h1 {
+            font-size: 22px !important;
+        }
+
+        .ingredient-show-header p {
+            font-size: 12px !important;
+        }
+
+        .ingredient-show-actions {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .ingredient-show-actions a {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px !important;
+        }
+
+        .ingredient-show-page .stats-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .ingredient-show-product {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ingredient-show-product a {
+            align-self: flex-start;
+        }
+    }
+
+    @media (max-width: 360px) {
+        .ingredient-show-header h1 {
+            font-size: 20px !important;
+        }
+
+        .ingredient-show-product {
+            padding: 12px;
+        }
+    }
+</style>
+
+<div class="ingredient-show-page">
+
+    <div class="ingredient-show-header">
 
         <div>
 
@@ -33,10 +164,7 @@
 
         </div>
 
-        <div style="
-            display: flex;
-            gap: 10px;
-        ">
+        <div class="ingredient-show-actions">
 
             <a href="{{ route('admin.ingredients.edit', $ingredient) }}"
                style="
@@ -163,22 +291,11 @@
 
         @if($ingredient->products->count())
 
-            <div style="
-                display: grid;
-                gap: 12px;
-            ">
+            <div class="ingredient-show-products">
 
                 @foreach($ingredient->products as $product)
 
-                    <div style="
-                        display: flex;
-                        justify-content: space-between;
-                        align-items: center;
-                        gap: 15px;
-                        padding: 15px;
-                        background: #f6f0e7;
-                        border-radius: 10px;
-                    ">
+                    <div class="ingredient-show-product">
 
                         <div>
 
@@ -232,5 +349,7 @@
         @endif
 
     </div>
+
+</div>
 
 @endsection

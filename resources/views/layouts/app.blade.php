@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
@@ -405,6 +406,7 @@
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
         }
 
         /* ================= MOBILE ================= */
@@ -450,7 +452,113 @@
             .dashboard-grid {
                 grid-template-columns: 1fr;
             }
+
         }
+
+        /* ================= SMALL MOBILE ================= */
+
+        @media (max-width: 480px) {
+
+            .sidebar {
+                padding: 22px 14px;
+            }
+
+            .brand {
+                padding: 5px 10px 22px;
+            }
+
+            .brand-name {
+                font-size: 22px;
+            }
+
+            .nav-link {
+                padding: 11px 12px;
+                gap: 10px;
+            }
+
+            .topbar {
+                min-height: 76px;
+                height: auto;
+
+                padding: 14px 15px;
+
+                gap: 12px;
+
+                flex-wrap: wrap;
+            }
+
+            .page-title {
+                font-size: 18px;
+            }
+
+            .admin-info {
+                gap: 9px;
+            }
+
+            .admin-avatar {
+                width: 36px;
+                height: 36px;
+            }
+
+            .admin-name {
+                font-size: 13px;
+            }
+
+            .content-area {
+                padding: 16px 12px;
+            }
+
+            .stat-card,
+            .dashboard-card {
+                padding: 17px;
+            }
+
+            .stat-value {
+                font-size: 22px;
+            }
+
+            .card-header {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            .chart-placeholder {
+                height: 220px;
+            }
+
+        }
+
+        /* ================= EXTRA SMALL MOBILE ================= */
+
+        @media (max-width: 360px) {
+
+            .topbar {
+                padding: 12px;
+            }
+
+            .page-title {
+                font-size: 16px;
+            }
+
+            .content-area {
+                padding: 12px 9px;
+            }
+
+            .stat-card,
+            .dashboard-card {
+                padding: 14px;
+            }
+
+            .brand-name {
+                font-size: 20px;
+            }
+
+            .nav-link {
+                font-size: 13px;
+            }
+
+        }
+
     </style>
 </head>
 

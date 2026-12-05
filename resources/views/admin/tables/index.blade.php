@@ -1551,6 +1551,199 @@
 
     }
 
+
+    /* =========================================================
+       ADDITIONAL RESPONSIVE
+    ========================================================= */
+
+    @media screen and (max-width: 400px) {
+
+        .tables-page {
+            width: 100%;
+            min-width: 0;
+            padding: 10px;
+        }
+
+        .tables-header {
+            padding: 15px;
+            border-radius: 18px;
+        }
+
+        .header-content {
+            min-width: 0;
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .header-title {
+            min-width: 0;
+            gap: 10px;
+        }
+
+        .header-icon {
+            width: 44px;
+            height: 44px;
+            font-size: 21px;
+            border-radius: 13px;
+        }
+
+        .header-title h2 {
+            font-size: 19px;
+        }
+
+        .header-title p {
+            font-size: 11px;
+        }
+
+        .add-table-btn {
+            width: 100%;
+            padding: 11px;
+            font-size: 12px;
+            white-space: normal;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .stat-card {
+            min-width: 0;
+            padding: 13px;
+        }
+
+        .stat-number-row strong {
+            font-size: 23px;
+        }
+
+        .tables-section-header {
+            padding: 12px;
+            gap: 12px;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .tables-title {
+            min-width: 0;
+        }
+
+        .legend {
+            width: 100%;
+            gap: 6px;
+        }
+
+        .legend-item {
+            padding: 7px 8px;
+            font-size: 10px;
+        }
+
+        .tables-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .table-card {
+            min-width: 0;
+        }
+
+        .table-card-body {
+            padding: 14px;
+        }
+
+        .table-top {
+            flex-wrap: wrap;
+        }
+
+        .table-status-box {
+            min-width: 0;
+            padding: 11px;
+        }
+
+        .order-box-header,
+        .order-details {
+            flex-wrap: wrap;
+        }
+
+        .table-actions {
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .action-btn {
+            padding: 9px 5px;
+            font-size: 10px;
+        }
+
+        .empty-state {
+            padding: 35px 15px;
+        }
+
+    }
+
+
+    @media screen and (max-width: 360px) {
+
+        .tables-page {
+            padding: 8px;
+        }
+
+        .tables-header {
+            padding: 12px;
+        }
+
+        .header-title h2 {
+            font-size: 17px;
+        }
+
+        .header-title p {
+            font-size: 10px;
+        }
+
+        .section-heading h3 {
+            font-size: 18px;
+        }
+
+        .stat-card {
+            padding: 11px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            font-size: 16px;
+        }
+
+        .tables-title h3 {
+            font-size: 16px;
+        }
+
+        .tables-title p {
+            font-size: 10px;
+        }
+
+        .legend-item {
+            padding: 6px;
+            font-size: 9px;
+        }
+
+        .table-card-body {
+            padding: 12px;
+        }
+
+        .order-status {
+            font-size: 9px;
+        }
+
+        .order-details strong {
+            font-size: 12px;
+        }
+
+    }
+
 </style>
 
 @endsection

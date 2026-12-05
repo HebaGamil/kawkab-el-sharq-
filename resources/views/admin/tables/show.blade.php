@@ -7,6 +7,9 @@
 <style>
     .table-show-page {
         direction: rtl;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
     }
 
     .page-header {
@@ -15,6 +18,11 @@
         align-items: center;
         gap: 20px;
         margin-bottom: 28px;
+        min-width: 0;
+    }
+
+    .page-title-box {
+        min-width: 0;
     }
 
     .page-title-box h1 {
@@ -22,18 +30,21 @@
         color: #3E2723;
         font-size: 30px;
         font-weight: 800;
+        overflow-wrap: anywhere;
     }
 
     .page-title-box p {
         margin: 8px 0 0;
         color: #6D5147;
         font-size: 15px;
+        line-height: 1.7;
     }
 
     .header-actions {
         display: flex;
         gap: 10px;
         flex-wrap: wrap;
+        min-width: 0;
     }
 
     .action-btn {
@@ -47,6 +58,7 @@
         font-size: 14px;
         font-weight: 700;
         transition: 0.2s;
+        box-sizing: border-box;
     }
 
     .edit-btn {
@@ -73,23 +85,27 @@
 
     .info-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
         margin-bottom: 25px;
+        min-width: 0;
     }
 
     .info-card {
+        min-width: 0;
         background: #F8F4F0;
         border: 1px solid #E7DDD0;
         border-radius: 18px;
         padding: 22px;
         box-shadow: 0 6px 20px rgba(62, 39, 35, 0.05);
+        box-sizing: border-box;
     }
 
     .info-content {
         display: flex;
         align-items: center;
         gap: 15px;
+        min-width: 0;
     }
 
     .info-icon {
@@ -115,16 +131,19 @@
         color: #3E2723;
         font-size: 25px;
         font-weight: 800;
+        overflow-wrap: anywhere;
     }
 
     /* ================= STATUS ================= */
 
     .status-card {
+        min-width: 0;
         background: #F8F4F0;
         border: 1px solid #E7DDD0;
         border-radius: 18px;
         padding: 22px;
         box-shadow: 0 6px 20px rgba(62, 39, 35, 0.05);
+        box-sizing: border-box;
     }
 
     .status-title {
@@ -156,6 +175,7 @@
     /* ================= ORDERS ================= */
 
     .orders-card {
+        min-width: 0;
         background: #F8F4F0;
         border: 1px solid #E7DDD0;
         border-radius: 18px;
@@ -179,14 +199,18 @@
         margin: 7px 0 0;
         color: #6D5147;
         font-size: 13px;
+        line-height: 1.7;
     }
 
     .table-wrapper {
+        width: 100%;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .orders-table {
         width: 100%;
+        min-width: 650px;
         border-collapse: collapse;
     }
 
@@ -293,11 +317,27 @@
         margin: 0;
         color: #6D5147;
         font-size: 14px;
+        line-height: 1.7;
     }
 
-    /* ================= RESPONSIVE ================= */
+    /* ================= TABLET ================= */
+
+    @media (max-width: 1000px) {
+
+        .info-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .page-header {
+            align-items: flex-start;
+        }
+
+    }
+
+    /* ================= SMALL TABLET ================= */
 
     @media (max-width: 850px) {
+
         .info-grid {
             grid-template-columns: 1fr;
         }
@@ -310,26 +350,170 @@
         .header-actions {
             width: 100%;
         }
+
     }
 
+    /* ================= MOBILE ================= */
+
     @media (max-width: 600px) {
+
+        .page-header {
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
         .page-title-box h1 {
             font-size: 24px;
         }
 
+        .page-title-box p {
+            font-size: 13px;
+        }
+
         .header-actions {
             flex-direction: column;
+            gap: 9px;
         }
 
         .action-btn {
             width: 100%;
+            padding: 12px 15px;
+        }
+
+        .info-grid {
+            gap: 13px;
+            margin-bottom: 20px;
         }
 
         .info-card,
         .status-card {
             padding: 18px;
+            border-radius: 15px;
         }
+
+        .info-content {
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            font-size: 23px;
+        }
+
+        .info-value {
+            font-size: 22px;
+        }
+
+        .orders-card {
+            border-radius: 15px;
+        }
+
+        .orders-header {
+            padding: 18px;
+        }
+
+        .orders-header h2 {
+            font-size: 19px;
+        }
+
+        .empty-state {
+            padding: 40px 18px;
+        }
+
     }
+
+    /* ================= SMALL MOBILE ================= */
+
+    @media (max-width: 400px) {
+
+        .page-title-box h1 {
+            font-size: 21px;
+        }
+
+        .page-title-box p {
+            font-size: 12px;
+        }
+
+        .action-btn {
+            font-size: 13px;
+            padding: 11px;
+        }
+
+        .info-card,
+        .status-card {
+            padding: 15px;
+        }
+
+        .info-icon {
+            width: 43px;
+            height: 43px;
+            font-size: 21px;
+        }
+
+        .info-value {
+            font-size: 20px;
+        }
+
+        .orders-header {
+            padding: 15px;
+        }
+
+        .orders-header h2 {
+            font-size: 17px;
+        }
+
+        .orders-header p {
+            font-size: 12px;
+        }
+
+        .empty-state {
+            padding: 30px 12px;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+        }
+
+        .empty-state h3 {
+            font-size: 17px;
+        }
+
+        .empty-state p {
+            font-size: 12px;
+        }
+
+    }
+
+    /* ================= VERY SMALL MOBILE ================= */
+
+    @media (max-width: 320px) {
+
+        .page-title-box h1 {
+            font-size: 19px;
+        }
+
+        .info-card,
+        .status-card {
+            padding: 13px;
+        }
+
+        .info-content {
+            gap: 9px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 19px;
+        }
+
+        .info-value {
+            font-size: 18px;
+        }
+
+    }
+
 </style>
 
 <div class="table-show-page">

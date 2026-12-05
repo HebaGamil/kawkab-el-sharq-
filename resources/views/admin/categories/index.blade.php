@@ -7,6 +7,11 @@
 <style>
     .categories-page {
         width: 100%;
+        min-width: 0;
+    }
+
+    .categories-page * {
+        box-sizing: border-box;
     }
 
     .categories-header {
@@ -15,6 +20,11 @@
         align-items: center;
         gap: 20px;
         margin-bottom: 25px;
+        min-width: 0;
+    }
+
+    .categories-title {
+        min-width: 0;
     }
 
     .categories-title h1 {
@@ -54,6 +64,7 @@
         padding: 14px 18px;
         border-radius: 10px;
         margin-bottom: 20px;
+        overflow-wrap: anywhere;
     }
 
     .categories-error {
@@ -63,6 +74,7 @@
         padding: 14px 18px;
         border-radius: 10px;
         margin-bottom: 20px;
+        overflow-wrap: anywhere;
     }
 
     .categories-card {
@@ -71,10 +83,13 @@
         border-radius: 16px;
         box-shadow: 0 5px 18px rgba(59,42,34,.05);
         overflow: hidden;
+        min-width: 0;
     }
 
     .categories-table-wrapper {
+        width: 100%;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .categories-table {
@@ -134,6 +149,7 @@
         border-radius: 20px;
         font-size: 12px;
         font-weight: bold;
+        white-space: nowrap;
     }
 
     .category-status.active {
@@ -150,6 +166,11 @@
         display: flex;
         align-items: center;
         gap: 8px;
+        white-space: nowrap;
+    }
+
+    .category-actions form {
+        margin: 0;
     }
 
     .category-edit-btn {
@@ -160,6 +181,7 @@
         border-radius: 8px;
         font-size: 13px;
         transition: .2s ease;
+        display: inline-block;
     }
 
     .category-edit-btn:hover {
@@ -203,21 +225,198 @@
         margin: 0 0 20px;
     }
 
+    /* ============================= */
+    /* RESPONSIVE - TABLET */
+    /* ============================= */
+
+    @media (max-width: 1000px) {
+
+        .categories-header {
+            gap: 15px;
+        }
+
+        .categories-title h1 {
+            font-size: 27px;
+        }
+
+        .categories-table th {
+            padding: 14px;
+        }
+
+        .categories-table td {
+            padding: 13px 14px;
+        }
+
+    }
+
+    /* ============================= */
+    /* RESPONSIVE - MOBILE */
+    /* ============================= */
+
     @media (max-width: 700px) {
 
         .categories-header {
             flex-direction: column;
             align-items: stretch;
-        }
-
-        .add-category-btn {
-            text-align: center;
+            gap: 15px;
+            margin-bottom: 20px;
         }
 
         .categories-title h1 {
             font-size: 24px;
         }
+
+        .categories-title p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .add-category-btn {
+            width: 100%;
+            display: block;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .categories-card {
+            border-radius: 12px;
+        }
+
+        .categories-table {
+            min-width: 700px;
+        }
+
+        .categories-table th {
+            padding: 13px 12px;
+            font-size: 13px;
+        }
+
+        .categories-table td {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .category-description {
+            max-width: 220px;
+        }
+
+        .categories-empty {
+            padding: 40px 15px;
+        }
+
+        .categories-empty-icon {
+            font-size: 42px;
+        }
+
+        .categories-empty h3 {
+            font-size: 17px;
+        }
+
+        .categories-empty p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
     }
+
+    /* ============================= */
+    /* RESPONSIVE - SMALL MOBILE */
+    /* ============================= */
+
+    @media (max-width: 480px) {
+
+        .categories-title h1 {
+            font-size: 21px;
+        }
+
+        .categories-title p {
+            font-size: 12px;
+        }
+
+        .add-category-btn {
+            padding: 11px 14px;
+            font-size: 13px;
+        }
+
+        .categories-success,
+        .categories-error {
+            padding: 12px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .categories-table {
+            min-width: 650px;
+        }
+
+        .categories-table th {
+            padding: 11px 10px;
+            font-size: 12px;
+        }
+
+        .categories-table td {
+            padding: 11px 10px;
+            font-size: 12px;
+        }
+
+        .category-description {
+            max-width: 170px;
+            font-size: 12px;
+        }
+
+        .category-status {
+            padding: 5px 9px;
+            font-size: 11px;
+        }
+
+        .category-edit-btn,
+        .category-delete-btn {
+            padding: 7px 10px;
+            font-size: 12px;
+        }
+
+        .categories-empty {
+            padding: 30px 12px;
+        }
+
+        .categories-empty-icon {
+            font-size: 38px;
+        }
+
+        .categories-empty h3 {
+            font-size: 15px;
+        }
+
+        .categories-empty p {
+            font-size: 12px;
+        }
+
+    }
+
+    /* ============================= */
+    /* RESPONSIVE - EXTRA SMALL */
+    /* ============================= */
+
+    @media (max-width: 360px) {
+
+        .categories-title h1 {
+            font-size: 19px;
+        }
+
+        .categories-header {
+            gap: 12px;
+        }
+
+        .categories-card {
+            border-radius: 10px;
+        }
+
+        .categories-empty {
+            padding: 25px 10px;
+        }
+
+    }
+
 </style>
 
 
@@ -466,5 +665,4 @@
 
 </div>
 
-@endsection
-
+ @endsection

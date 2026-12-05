@@ -126,6 +126,9 @@
         background-color: #C8B6A6;
         padding: 32px;
         color: #3E2723;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
     }
 
     .create-table-header {
@@ -138,6 +141,7 @@
         padding: 25px;
         margin-bottom: 25px;
         box-shadow: 0 6px 18px rgba(62, 39, 35, 0.06);
+        min-width: 0;
     }
 
     .header-icon {
@@ -166,17 +170,21 @@
     }
 
     .create-table-card {
+        width: 100%;
         max-width: 750px;
+        min-width: 0;
         margin: 0 auto;
         background: #F8F4F0;
         border: 1px solid rgba(62, 39, 35, 0.10);
         border-radius: 25px;
         padding: 30px;
+        box-sizing: border-box;
         box-shadow: 0 8px 24px rgba(62, 39, 35, 0.08);
     }
 
     .form-group {
         margin-bottom: 25px;
+        min-width: 0;
     }
 
     .form-group label {
@@ -189,6 +197,7 @@
 
     .form-group input {
         width: 100%;
+        max-width: 100%;
         box-sizing: border-box;
         background: #FFFFFF;
         border: 1px solid #D8C8BD;
@@ -216,6 +225,7 @@
         display: flex;
         align-items: center;
         gap: 10px;
+        flex-wrap: wrap;
     }
 
     .active-option input {
@@ -223,6 +233,7 @@
         height: 18px;
         accent-color: #3E2723;
         cursor: pointer;
+        flex-shrink: 0;
     }
 
     .active-option label {
@@ -244,11 +255,13 @@
         margin-top: 30px;
         padding-top: 22px;
         border-top: 1px solid #E5D9D1;
+        min-width: 0;
     }
 
     .save-btn,
     .cancel-btn {
         flex: 1;
+        min-width: 0;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -261,6 +274,7 @@
         text-decoration: none;
         cursor: pointer;
         transition: all 0.2s ease;
+        box-sizing: border-box;
     }
 
     .save-btn {
@@ -287,13 +301,16 @@
     }
 
     .form-errors {
+        width: 100%;
         max-width: 750px;
+        min-width: 0;
         margin: 0 auto 20px;
         padding: 18px 22px;
         background: #FBEDED;
         border: 1px solid #F0CCCC;
         border-radius: 16px;
         color: #983F3F;
+        box-sizing: border-box;
     }
 
     .form-errors strong {
@@ -310,7 +327,26 @@
     .form-errors li {
         margin-top: 5px;
         font-size: 13px;
+        overflow-wrap: anywhere;
     }
+
+
+    /* Responsive - Tablets */
+
+    @media (max-width: 900px) {
+
+        .create-table-page {
+            padding: 25px;
+        }
+
+        .create-table-card {
+            max-width: 100%;
+        }
+
+    }
+
+
+    /* Responsive - Mobile */
 
     @media (max-width: 600px) {
 
@@ -321,12 +357,14 @@
         .create-table-header {
             padding: 18px;
             border-radius: 20px;
+            gap: 12px;
         }
 
         .header-icon {
             width: 50px;
             height: 50px;
             font-size: 23px;
+            border-radius: 15px;
         }
 
         .create-table-header h2 {
@@ -335,6 +373,7 @@
 
         .create-table-header p {
             font-size: 12px;
+            line-height: 1.7;
         }
 
         .create-table-card {
@@ -342,8 +381,110 @@
             border-radius: 20px;
         }
 
+        .form-group {
+            margin-bottom: 22px;
+        }
+
         .form-actions {
             flex-direction: column;
+            gap: 10px;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            width: 100%;
+            flex: none;
+        }
+
+    }
+
+
+    /* Responsive - Small Mobile */
+
+    @media (max-width: 400px) {
+
+        .create-table-page {
+            padding: 10px;
+        }
+
+        .create-table-header {
+            padding: 14px;
+            gap: 10px;
+            border-radius: 17px;
+        }
+
+        .header-icon {
+            width: 43px;
+            height: 43px;
+            font-size: 20px;
+            border-radius: 13px;
+        }
+
+        .create-table-header h2 {
+            font-size: 18px;
+        }
+
+        .create-table-header p {
+            font-size: 11px;
+        }
+
+        .create-table-card {
+            padding: 16px;
+            border-radius: 17px;
+        }
+
+        .form-group label,
+        .active-option label {
+            font-size: 13px;
+        }
+
+        .form-group input {
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .form-actions {
+            margin-top: 24px;
+            padding-top: 18px;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        .form-errors {
+            padding: 14px;
+        }
+
+    }
+
+
+    /* Responsive - Very Small Screens */
+
+    @media (max-width: 320px) {
+
+        .create-table-page {
+            padding: 8px;
+        }
+
+        .create-table-header {
+            padding: 12px;
+        }
+
+        .create-table-header h2 {
+            font-size: 16px;
+        }
+
+        .create-table-card {
+            padding: 13px;
+        }
+
+        .form-group small,
+        .active-hint {
+            font-size: 11px;
+            line-height: 1.6;
         }
 
     }

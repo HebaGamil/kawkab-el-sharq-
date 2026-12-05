@@ -921,40 +921,153 @@
 
     <style>
 
+        /* ================= TABLET ================= */
+
         @media (max-width: 1000px) {
 
             .dashboard-grid {
                 grid-template-columns: 1fr !important;
             }
 
-            .dashboard-card .stats-grid {
-                grid-template-columns: repeat(2, 1fr) !important;
-            }
-
             .dashboard-card [style*="repeat(5"] {
                 grid-template-columns: repeat(3, 1fr) !important;
+            }
+
+            .dashboard-card {
+                min-width: 0;
+            }
+
+            .stat-card {
+                min-width: 0;
+            }
+
+            .stat-value {
+                overflow-wrap: anywhere;
             }
 
         }
 
 
-        @media (max-width: 600px) {
+        /* ================= MOBILE ================= */
 
-            .stats-grid {
-                grid-template-columns: 1fr !important;
+        @media (max-width: 750px) {
+
+            .dashboard-card {
+                padding: 18px;
             }
 
-            .dashboard-card .stats-grid {
-                grid-template-columns: 1fr !important;
+            .dashboard-card .card-header {
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .dashboard-card [style*="margin-top: 18px"] {
+                flex-wrap: wrap;
+                align-items: flex-start !important;
             }
 
             .dashboard-card [style*="repeat(5"] {
                 grid-template-columns: repeat(2, 1fr) !important;
+            }
+
+            .dashboard-card [style*="grid-template-columns: repeat(7"] {
+                gap: 5px !important;
+            }
+
+            .dashboard-card [style*="min-height: 40px"] {
+                min-height: 36px !important;
+            }
+
+        }
+
+
+        /* ================= SMALL MOBILE ================= */
+
+        @media (max-width: 480px) {
+
+            .dashboard-card {
+                padding: 14px;
+                border-radius: 12px;
+            }
+
+            .dashboard-card .card-title {
+                font-size: 15px;
+            }
+
+            .dashboard-card .card-subtitle {
+                font-size: 10px;
+            }
+
+            .dashboard-card [style*="height: 320px"] {
+                height: 260px !important;
+                gap: 5px !important;
+                padding: 18px 7px 8px !important;
+            }
+
+            .dashboard-card [style*="height: 250px"] {
+                height: 205px !important;
+            }
+
+            .dashboard-card [style*="padding: 20px"] {
+                padding: 12px !important;
+            }
+
+            .dashboard-card [style*="repeat(5"] {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+
+            .dashboard-card [style*="repeat(5"] > div {
+                padding: 12px !important;
+                min-width: 0;
+            }
+
+            .dashboard-card [style*="min-height: 40px"] {
+                min-height: 34px !important;
+                font-size: 11px;
+            }
+
+            .dashboard-card [style*="grid-template-columns: repeat(7"] {
+                gap: 4px !important;
+            }
+
+            .dashboard-card [style*="margin-top: 18px"] {
+                padding: 14px !important;
+            }
+
+            .dashboard-card [style*="font-size: 35px"] {
+                font-size: 28px !important;
+            }
+
+        }
+
+
+        /* ================= EXTRA SMALL MOBILE ================= */
+
+        @media (max-width: 360px) {
+
+            .dashboard-card {
+                padding: 11px;
+            }
+
+            .dashboard-card [style*="repeat(5"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            .dashboard-card [style*="grid-template-columns: repeat(7"] {
+                gap: 3px !important;
+            }
+
+            .dashboard-card [style*="min-height: 40px"] {
+                min-height: 30px !important;
+                font-size: 10px;
+            }
+
+            .dashboard-card [style*="height: 320px"] {
+                height: 230px !important;
             }
 
         }
 
     </style>
-
 @endsection
-
