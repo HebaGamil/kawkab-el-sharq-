@@ -1,58 +1,29 @@
+
 @extends('layouts.app')
 
 @section('page-title', 'المصروفات')
 
 @section('content')
 
-<div style="margin-bottom: 28px;">
+<div class="expenses-page">
 
-    <div style="
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 15px;
-        flex-wrap: wrap;
-    ">
+    <div class="expenses-header">
 
         <div>
-            <h1 style="
-                margin: 0;
-                font-size: 28px;
-                font-weight: 800;
-            ">
+            <h1 class="expenses-title">
                 المصروفات
             </h1>
 
-            <p style="
-                margin: 7px 0 0;
-                color: #6d5749;
-                font-size: 14px;
-            ">
+            <p class="expenses-subtitle">
                 إدارة ومتابعة مصروفات كوكب الشرق
             </p>
         </div>
-
 
         {{-- زر إضافة مصروف --}}
 
         <a
             href="{{ route('admin.expenses.create') }}"
-            style="
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 7px;
-                background: #8a6334;
-                color: white;
-                text-decoration: none;
-                padding: 12px 20px;
-                border-radius: 10px;
-                font-size: 14px;
-                font-weight: 700;
-                box-shadow: 0 4px 10px rgba(138, 99, 52, 0.18);
-                transition: 0.2s ease;
-                white-space: nowrap;
-            "
+            class="expenses-add-button"
             onmouseover="this.style.background='#6f4e2a'"
             onmouseout="this.style.background='#8a6334'"
         >
@@ -69,16 +40,7 @@
 
 @if (session('success'))
 
-    <div style="
-        background: #edf8ef;
-        color: #2f6b3c;
-        border: 1px solid #cde8d2;
-        padding: 13px 16px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        font-size: 14px;
-        font-weight: 600;
-    ">
+    <div class="expenses-success">
         {{ session('success') }}
     </div>
 
@@ -89,25 +51,13 @@
 
 @if ($errors->any())
 
-    <div style="
-        background: #fbeaea;
-        color: #a33a3a;
-        border: 1px solid #efcaca;
-        padding: 13px 16px;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        font-size: 14px;
-    ">
+    <div class="expenses-errors">
 
         <strong>
             يوجد خطأ:
         </strong>
 
-        <ul style="
-            margin: 8px 0 0;
-            padding-right: 20px;
-        ">
-
+        <ul>
             @foreach ($errors->all() as $error)
 
                 <li>
@@ -115,7 +65,6 @@
                 </li>
 
             @endforeach
-
         </ul>
 
     </div>
@@ -125,7 +74,7 @@
 
 {{-- الإحصائيات --}}
 
-<div class="stats-grid" style="margin-bottom: 22px;">
+<div class="stats-grid expenses-stats">
 
     {{-- مصروفات اليوم --}}
 
@@ -169,9 +118,9 @@
 
 {{-- سجل المصروفات --}}
 
-<div class="dashboard-card">
+<div class="dashboard-card expenses-card">
 
-    <div class="card-header">
+    <div class="card-header expenses-card-header">
 
         <div>
 
@@ -190,19 +139,7 @@
 
         <a
             href="{{ route('admin.expenses.create') }}"
-            style="
-                display: inline-flex;
-                align-items: center;
-                gap: 6px;
-                background: #f6f0e7;
-                color: #6d5749;
-                text-decoration: none;
-                padding: 9px 13px;
-                border-radius: 8px;
-                font-size: 12px;
-                font-weight: 700;
-                white-space: nowrap;
-            "
+            class="expenses-secondary-button"
         >
             + إضافة مصروف
         </a>
@@ -212,46 +149,39 @@
 
     @if ($expenses->count() > 0)
 
-        <div style="overflow-x: auto;">
+        <div class="expenses-table-wrapper">
 
-            <table style="
-                width: 100%;
-                border-collapse: collapse;
-                min-width: 750px;
-            ">
+            <table class="expenses-table">
 
                 <thead>
 
-                    <tr style="
-                        background: #f6f0e7;
-                        text-align: right;
-                    ">
+                    <tr>
 
-                        <th style="padding: 14px;">
+                        <th>
                             #
                         </th>
 
-                        <th style="padding: 14px;">
+                        <th>
                             اسم المصروف
                         </th>
 
-                        <th style="padding: 14px;">
+                        <th>
                             النوع
                         </th>
 
-                        <th style="padding: 14px;">
+                        <th>
                             المبلغ
                         </th>
 
-                        <th style="padding: 14px;">
+                        <th>
                             التاريخ
                         </th>
 
-                        <th style="padding: 14px;">
+                        <th>
                             ملاحظات
                         </th>
 
-                        <th style="padding: 14px;">
+                        <th>
                             الإجراءات
                         </th>
 
@@ -264,83 +194,52 @@
 
                     @foreach ($expenses as $expense)
 
-                        <tr style="
-                            border-bottom: 1px solid #eee5da;
-                        ">
+                        <tr>
 
-                            <td style="padding: 14px;">
+                            <td>
                                 {{ $expense->id }}
                             </td>
 
 
-                            <td style="
-                                padding: 14px;
-                                font-weight: 700;
-                            ">
+                            <td class="expense-name">
                                 {{ $expense->name }}
                             </td>
 
 
-                            <td style="padding: 14px;">
+                            <td>
 
-                                <span style="
-                                    background: #f6f0e7;
-                                    color: #6d5749;
-                                    padding: 5px 10px;
-                                    border-radius: 7px;
-                                    font-size: 12px;
-                                    font-weight: 600;
-                                ">
+                                <span class="expense-category">
                                     {{ $expense->category }}
                                 </span>
 
                             </td>
 
 
-                            <td style="
-                                padding: 14px;
-                                font-weight: 800;
-                            ">
+                            <td class="expense-amount">
                                 {{ number_format($expense->amount, 2) }}
                                 ج.م
                             </td>
 
 
-                            <td style="padding: 14px;">
+                            <td>
                                 {{ $expense->expense_date->format('Y-m-d') }}
                             </td>
 
 
-                            <td style="
-                                padding: 14px;
-                                color: #6d5749;
-                                max-width: 200px;
-                            ">
+                            <td class="expense-notes">
                                 {{ $expense->notes ?: '—' }}
                             </td>
 
 
-                            <td style="padding: 14px;">
+                            <td>
 
-                                <div style="
-                                    display: flex;
-                                    gap: 7px;
-                                    align-items: center;
-                                ">
+                                <div class="expenses-actions">
 
                                     {{-- تعديل --}}
 
                                     <a
                                         href="{{ route('admin.expenses.edit', $expense) }}"
-                                        style="
-                                            background: #f6f0e7;
-                                            color: #6d5749;
-                                            text-decoration: none;
-                                            padding: 7px 11px;
-                                            border-radius: 7px;
-                                            font-size: 12px;
-                                            font-weight: 700;
-                                        "
+                                        class="expense-edit-button"
                                     >
                                         تعديل
                                     </a>
@@ -360,17 +259,7 @@
 
                                         <button
                                             type="submit"
-                                            style="
-                                                border: 0;
-                                                background: #fbeaea;
-                                                color: #a33a3a;
-                                                padding: 7px 11px;
-                                                border-radius: 7px;
-                                                font-family: inherit;
-                                                font-size: 12px;
-                                                font-weight: 700;
-                                                cursor: pointer;
-                                            "
+                                            class="expense-delete-button"
                                         >
                                             حذف
                                         </button>
@@ -394,40 +283,24 @@
 
         {{-- Pagination --}}
 
-        <div style="margin-top: 20px;">
+        <div class="expenses-pagination">
             {{ $expenses->links() }}
         </div>
 
 
     @else
 
-        <div style="
-            background: #f6f0e7;
-            border-radius: 12px;
-            padding: 35px 20px;
-            text-align: center;
-            color: #6d5749;
-        ">
+        <div class="expenses-empty">
 
-            <div style="
-                font-size: 40px;
-                margin-bottom: 10px;
-            ">
+            <div class="expenses-empty-icon">
                 💰
             </div>
 
-            <div style="
-                font-size: 16px;
-                font-weight: 800;
-                color: #3b2a22;
-            ">
+            <div class="expenses-empty-title">
                 لا توجد مصروفات حتى الآن
             </div>
 
-            <div style="
-                margin-top: 7px;
-                font-size: 13px;
-            ">
+            <div class="expenses-empty-description">
                 ابدئي بإضافة أول مصروف للمقهى.
             </div>
 
@@ -436,17 +309,7 @@
 
             <a
                 href="{{ route('admin.expenses.create') }}"
-                style="
-                    display: inline-block;
-                    margin-top: 16px;
-                    background: #8a6334;
-                    color: white;
-                    text-decoration: none;
-                    padding: 10px 17px;
-                    border-radius: 8px;
-                    font-size: 13px;
-                    font-weight: 700;
-                "
+                class="expenses-empty-button"
             >
                 + إضافة أول مصروف
             </a>
@@ -460,10 +323,352 @@
 
 <style>
 
+    .expenses-page {
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 28px;
+        box-sizing: border-box;
+    }
+
+    .expenses-page *,
+    .expenses-success,
+    .expenses-errors,
+    .expenses-card,
+    .expenses-stats {
+        box-sizing: border-box;
+    }
+
+    .expenses-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .expenses-title {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .expenses-subtitle {
+        margin: 7px 0 0;
+        color: #6d5749;
+        font-size: 14px;
+    }
+
+    .expenses-add-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        background: #8a6334;
+        color: white;
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        box-shadow: 0 4px 10px rgba(138, 99, 52, 0.18);
+        transition: 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .expenses-success {
+        background: #edf8ef;
+        color: #2f6b3c;
+        border: 1px solid #cde8d2;
+        padding: 13px 16px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .expenses-errors {
+        background: #fbeaea;
+        color: #a33a3a;
+        border: 1px solid #efcaca;
+        padding: 13px 16px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .expenses-errors ul {
+        margin: 8px 0 0;
+        padding-right: 20px;
+    }
+
+    .expenses-stats {
+        margin-bottom: 22px;
+        min-width: 0;
+    }
+
+    .expenses-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .expenses-card-header {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .expenses-secondary-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: #f6f0e7;
+        color: #6d5749;
+        text-decoration: none;
+        padding: 9px 13px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .expenses-table-wrapper {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .expenses-table {
+        width: 100%;
+        min-width: 750px;
+        border-collapse: collapse;
+    }
+
+    .expenses-table thead tr {
+        background: #f6f0e7;
+        text-align: right;
+    }
+
+    .expenses-table th,
+    .expenses-table td {
+        padding: 14px;
+        white-space: nowrap;
+    }
+
+    .expenses-table tbody tr {
+        border-bottom: 1px solid #eee5da;
+    }
+
+    .expense-name {
+        font-weight: 700;
+    }
+
+    .expense-category {
+        display: inline-block;
+        background: #f6f0e7;
+        color: #6d5749;
+        padding: 5px 10px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .expense-amount {
+        font-weight: 800;
+    }
+
+    .expense-notes {
+        color: #6d5749;
+        max-width: 200px;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+    }
+
+    .expenses-actions {
+        display: flex;
+        gap: 7px;
+        align-items: center;
+    }
+
+    .expense-edit-button {
+        display: inline-block;
+        background: #f6f0e7;
+        color: #6d5749;
+        text-decoration: none;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .expense-delete-button {
+        border: 0;
+        background: #fbeaea;
+        color: #a33a3a;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+    .expenses-pagination {
+        margin-top: 20px;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .expenses-empty {
+        background: #f6f0e7;
+        border-radius: 12px;
+        padding: 35px 20px;
+        text-align: center;
+        color: #6d5749;
+    }
+
+    .expenses-empty-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    .expenses-empty-title {
+        font-size: 16px;
+        font-weight: 800;
+        color: #3b2a22;
+    }
+
+    .expenses-empty-description {
+        margin-top: 7px;
+        font-size: 13px;
+    }
+
+    .expenses-empty-button {
+        display: inline-block;
+        margin-top: 16px;
+        background: #8a6334;
+        color: white;
+        text-decoration: none;
+        padding: 10px 17px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+
+    /* الشاشات المتوسطة */
+
+    @media (max-width: 1000px) {
+
+        .expenses-title {
+            font-size: 25px;
+        }
+
+        .expenses-table th,
+        .expenses-table td {
+            padding: 12px;
+        }
+
+    }
+
+
+    /* التابلت والموبايل */
+
     @media (max-width: 700px) {
 
         .stats-grid {
             grid-template-columns: 1fr !important;
+        }
+
+        .expenses-header {
+            align-items: flex-start;
+        }
+
+        .expenses-add-button {
+            padding: 10px 15px;
+        }
+
+        .expenses-card-header {
+            align-items: flex-start;
+        }
+
+    }
+
+
+    @media (max-width: 480px) {
+
+        .expenses-page {
+            margin-bottom: 20px;
+        }
+
+        .expenses-title {
+            font-size: 23px;
+        }
+
+        .expenses-subtitle {
+            font-size: 13px;
+        }
+
+        .expenses-header {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 13px;
+        }
+
+        .expenses-add-button {
+            width: 100%;
+        }
+
+        .expenses-success,
+        .expenses-errors {
+            padding: 11px 12px;
+            font-size: 13px;
+        }
+
+        .expenses-card-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .expenses-secondary-button {
+            justify-content: center;
+            width: 100%;
+        }
+
+        .expenses-empty {
+            padding: 25px 12px;
+        }
+
+        .expenses-empty-title {
+            font-size: 15px;
+        }
+
+        .expenses-empty-button {
+            max-width: 100%;
+        }
+
+    }
+
+
+    @media (max-width: 360px) {
+
+        .expenses-title {
+            font-size: 21px;
+        }
+
+        .expenses-add-button {
+            font-size: 13px;
+            padding: 10px 12px;
+        }
+
+        .expenses-empty {
+            padding: 20px 10px;
+        }
+
+        .expenses-pagination {
+            font-size: 12px;
         }
 
     }

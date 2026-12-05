@@ -10,6 +10,15 @@
         min-height: 100vh;
         background: #C8B6A6;
         padding: 25px;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .reports-page *,
+    .reports-page *::before,
+    .reports-page *::after {
+        box-sizing: border-box;
     }
 
     /* ================= HEADER ================= */
@@ -25,6 +34,11 @@
         align-items: center;
         gap: 20px;
         flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .reports-title {
+        min-width: 0;
     }
 
     .reports-title h1 {
@@ -46,11 +60,13 @@
         display: flex;
         align-items: center;
         gap: 10px;
+        min-width: 0;
     }
 
     .year-form label {
         color: #3E2723;
         font-weight: 700;
+        flex-shrink: 0;
     }
 
     .year-form select {
@@ -64,6 +80,7 @@
         font-weight: 600;
         outline: none;
         cursor: pointer;
+        max-width: 100%;
     }
 
     .year-form button {
@@ -75,6 +92,7 @@
         font-weight: 700;
         cursor: pointer;
         transition: 0.2s;
+        flex-shrink: 0;
     }
 
     .year-form button:hover {
@@ -85,9 +103,10 @@
 
     .reports-stats {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 20px;
         margin-bottom: 25px;
+        min-width: 0;
     }
 
     .stat-card {
@@ -99,17 +118,24 @@
         align-items: center;
         gap: 18px;
         box-shadow: 0 5px 15px rgba(62, 39, 35, 0.06);
+        min-width: 0;
     }
 
     .stat-icon {
         width: 58px;
         height: 58px;
+        min-width: 58px;
         border-radius: 15px;
         display: flex;
         align-items: center;
         justify-content: center;
         font-size: 27px;
         background: #E8DDD5;
+    }
+
+    .stat-info {
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 
     .stat-info span {
@@ -124,6 +150,7 @@
         color: #3E2723;
         font-size: 25px;
         font-weight: 800;
+        overflow-wrap: anywhere;
     }
 
     /* ================= CHART ================= */
@@ -134,6 +161,7 @@
         border-radius: 20px;
         padding: 25px;
         box-shadow: 0 5px 15px rgba(62, 39, 35, 0.06);
+        min-width: 0;
     }
 
     .chart-header {
@@ -143,6 +171,7 @@
         margin-bottom: 25px;
         gap: 15px;
         flex-wrap: wrap;
+        min-width: 0;
     }
 
     .chart-header h2 {
@@ -166,9 +195,13 @@
         border-radius: 15px;
         padding: 15px;
         box-sizing: border-box;
+        overflow-x: auto;
+        overflow-y: hidden;
+        min-width: 0;
     }
 
     #salesChart {
+        display: block;
         width: 100%;
         height: 100%;
     }
@@ -182,6 +215,7 @@
         padding: 25px;
         margin-top: 25px;
         box-shadow: 0 5px 15px rgba(62, 39, 35, 0.06);
+        min-width: 0;
     }
 
     .months-card h2 {
@@ -191,7 +225,9 @@
     }
 
     .months-table-wrapper {
+        width: 100%;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .months-table {
@@ -250,10 +286,241 @@
 
         .year-form select {
             flex: 1;
+            min-width: 0;
         }
 
         .chart-container {
             height: 350px;
+        }
+
+        .chart-card,
+        .months-card {
+            padding: 20px;
+        }
+    }
+
+    /* ================= SMALL SCREENS ================= */
+
+    @media (max-width: 600px) {
+
+        .reports-page {
+            padding: 12px;
+        }
+
+        .reports-header {
+            padding: 18px;
+            gap: 18px;
+            border-radius: 16px;
+        }
+
+        .reports-title h1 {
+            font-size: 24px;
+        }
+
+        .reports-title p {
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .year-form {
+            gap: 8px;
+        }
+
+        .year-form label {
+            font-size: 14px;
+        }
+
+        .year-form select {
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .year-form button {
+            padding: 10px 15px;
+            font-size: 14px;
+        }
+
+        .reports-stats {
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-card {
+            padding: 16px;
+            gap: 13px;
+            border-radius: 15px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            font-size: 23px;
+            border-radius: 12px;
+        }
+
+        .stat-info span {
+            font-size: 13px;
+        }
+
+        .stat-info strong {
+            font-size: 21px;
+        }
+
+        .chart-card,
+        .months-card {
+            padding: 16px;
+            border-radius: 16px;
+        }
+
+        .chart-header {
+            margin-bottom: 18px;
+            gap: 8px;
+        }
+
+        .chart-header h2 {
+            font-size: 18px;
+        }
+
+        .chart-header span {
+            font-size: 12px;
+        }
+
+        .chart-container {
+            height: 320px;
+            padding: 10px;
+        }
+
+        .months-card {
+            margin-top: 18px;
+        }
+
+        .months-card h2 {
+            font-size: 18px;
+        }
+
+        .months-table th,
+        .months-table td {
+            padding: 12px;
+            font-size: 13px;
+        }
+    }
+
+    /* ================= VERY SMALL SCREENS ================= */
+
+    @media (max-width: 400px) {
+
+        .reports-page {
+            padding: 9px;
+        }
+
+        .reports-header {
+            padding: 14px;
+        }
+
+        .reports-title h1 {
+            font-size: 21px;
+        }
+
+        .reports-title p {
+            font-size: 12px;
+        }
+
+        .year-form {
+            gap: 6px;
+        }
+
+        .year-form label {
+            font-size: 13px;
+        }
+
+        .year-form select {
+            padding: 9px 7px;
+            font-size: 13px;
+        }
+
+        .year-form button {
+            padding: 9px 12px;
+            font-size: 13px;
+        }
+
+        .stat-card {
+            padding: 13px;
+            gap: 10px;
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            font-size: 20px;
+        }
+
+        .stat-info span {
+            font-size: 12px;
+        }
+
+        .stat-info strong {
+            font-size: 18px;
+        }
+
+        .chart-card,
+        .months-card {
+            padding: 13px;
+        }
+
+        .chart-header h2 {
+            font-size: 16px;
+        }
+
+        .chart-header span {
+            font-size: 11px;
+        }
+
+        .chart-container {
+            height: 290px;
+            padding: 8px;
+        }
+
+        .months-card h2 {
+            font-size: 16px;
+        }
+    }
+
+    /* ================= EXTRA SMALL SCREENS ================= */
+
+    @media (max-width: 350px) {
+
+        .reports-page {
+            padding: 7px;
+        }
+
+        .reports-header {
+            padding: 12px;
+        }
+
+        .year-form {
+            flex-wrap: wrap;
+        }
+
+        .year-form label {
+            width: 100%;
+        }
+
+        .year-form select {
+            flex: 1;
+        }
+
+        .stat-card {
+            padding: 11px;
+        }
+
+        .stat-info strong {
+            font-size: 16px;
+        }
+
+        .chart-container {
+            height: 270px;
         }
     }
 </style>
@@ -485,13 +752,22 @@
 
         const container = canvas.parentElement;
 
-        const width = container.clientWidth - 30;
+        const isSmallScreen = window.innerWidth <= 600;
+
+        const availableWidth = container.clientWidth - 30;
+
+        const width = isSmallScreen
+            ? Math.max(availableWidth, 650)
+            : availableWidth;
 
         const height = container.clientHeight - 30;
 
 
         canvas.width = width;
         canvas.height = height;
+
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
 
 
         /* ================= المسافات ================= */

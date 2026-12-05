@@ -1,31 +1,24 @@
+
 @extends('layouts.app')
 
 @section('page-title', 'تعديل مصروف')
 
 @section('content')
 
-<div style="margin-bottom: 28px;">
+<div class="expense-edit-page">
 
-    <h1 style="
-        margin: 0;
-        font-size: 28px;
-        font-weight: 800;
-    ">
+    <h1 class="expense-edit-title">
         تعديل المصروف
     </h1>
 
-    <p style="
-        margin: 7px 0 0;
-        color: #6d5749;
-        font-size: 14px;
-    ">
+    <p class="expense-edit-subtitle">
         تعديل بيانات المصروف
     </p>
 
 </div>
 
 
-<div class="dashboard-card">
+<div class="dashboard-card expense-edit-card">
 
     <div class="card-header">
 
@@ -46,22 +39,13 @@
 
     @if ($errors->any())
 
-        <div style="
-            background: #fbeaea;
-            color: #a33a3a;
-            padding: 14px 18px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        ">
+        <div class="expense-edit-errors">
 
-            <ul style="
-                margin: 0;
-                padding-right: 20px;
-            ">
+            <ul>
 
                 @foreach ($errors->all() as $error)
 
-                    <li style="margin-bottom: 5px;">
+                    <li>
                         {{ $error }}
                     </li>
 
@@ -83,23 +67,14 @@
         @method('PUT')
 
 
-        <div style="
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        ">
+        <div class="expense-edit-grid">
 
 
             {{-- اسم المصروف --}}
 
-            <div>
+            <div class="expense-edit-field">
 
-                <label style="
-                    display: block;
-                    margin-bottom: 8px;
-                    font-size: 13px;
-                    font-weight: 700;
-                ">
+                <label>
                     اسم المصروف
                 </label>
 
@@ -108,14 +83,6 @@
                     name="name"
                     value="{{ old('name', $expense->name) }}"
                     required
-                    style="
-                        width: 100%;
-                        box-sizing: border-box;
-                        padding: 12px 14px;
-                        border: 1px solid #ddd0c1;
-                        border-radius: 9px;
-                        font-family: inherit;
-                    "
                 >
 
             </div>
@@ -123,29 +90,15 @@
 
             {{-- النوع --}}
 
-            <div>
+            <div class="expense-edit-field">
 
-                <label style="
-                    display: block;
-                    margin-bottom: 8px;
-                    font-size: 13px;
-                    font-weight: 700;
-                ">
+                <label>
                     نوع المصروف
                 </label>
 
                 <select
                     name="category"
                     required
-                    style="
-                        width: 100%;
-                        box-sizing: border-box;
-                        padding: 12px 14px;
-                        border: 1px solid #ddd0c1;
-                        border-radius: 9px;
-                        font-family: inherit;
-                        background: white;
-                    "
                 >
 
                     <option value="مواد خام"
@@ -190,14 +143,9 @@
 
             {{-- المبلغ --}}
 
-            <div>
+            <div class="expense-edit-field">
 
-                <label style="
-                    display: block;
-                    margin-bottom: 8px;
-                    font-size: 13px;
-                    font-weight: 700;
-                ">
+                <label>
                     المبلغ
                 </label>
 
@@ -208,14 +156,6 @@
                     min="0.01"
                     step="0.01"
                     required
-                    style="
-                        width: 100%;
-                        box-sizing: border-box;
-                        padding: 12px 14px;
-                        border: 1px solid #ddd0c1;
-                        border-radius: 9px;
-                        font-family: inherit;
-                    "
                 >
 
             </div>
@@ -223,14 +163,9 @@
 
             {{-- التاريخ --}}
 
-            <div>
+            <div class="expense-edit-field">
 
-                <label style="
-                    display: block;
-                    margin-bottom: 8px;
-                    font-size: 13px;
-                    font-weight: 700;
-                ">
+                <label>
                     تاريخ المصروف
                 </label>
 
@@ -239,14 +174,6 @@
                     name="expense_date"
                     value="{{ old('expense_date', $expense->expense_date->format('Y-m-d')) }}"
                     required
-                    style="
-                        width: 100%;
-                        box-sizing: border-box;
-                        padding: 12px 14px;
-                        border: 1px solid #ddd0c1;
-                        border-radius: 9px;
-                        font-family: inherit;
-                    "
                 >
 
             </div>
@@ -254,31 +181,15 @@
 
             {{-- الملاحظات --}}
 
-            <div style="
-                grid-column: 1 / -1;
-            ">
+            <div class="expense-edit-notes">
 
-                <label style="
-                    display: block;
-                    margin-bottom: 8px;
-                    font-size: 13px;
-                    font-weight: 700;
-                ">
+                <label>
                     ملاحظات
                 </label>
 
                 <textarea
                     name="notes"
                     rows="5"
-                    style="
-                        width: 100%;
-                        box-sizing: border-box;
-                        padding: 12px 14px;
-                        border: 1px solid #ddd0c1;
-                        border-radius: 9px;
-                        font-family: inherit;
-                        resize: vertical;
-                    "
                 >{{ old('notes', $expense->notes) }}</textarea>
 
             </div>
@@ -286,40 +197,20 @@
         </div>
 
 
-        <div style="
-            margin-top: 25px;
-            display: flex;
-            gap: 10px;
-        ">
+        {{-- الأزرار --}}
+
+        <div class="expense-edit-actions">
 
             <button
                 type="submit"
-                style="
-                    border: 0;
-                    background: #8a6334;
-                    color: white;
-                    padding: 12px 22px;
-                    border-radius: 9px;
-                    font-family: inherit;
-                    font-size: 14px;
-                    font-weight: 700;
-                    cursor: pointer;
-                "
+                class="expense-edit-save"
             >
                 حفظ التعديلات
             </button>
 
             <a
                 href="{{ route('admin.expenses.index') }}"
-                style="
-                    background: #f6f0e7;
-                    color: #6d5749;
-                    text-decoration: none;
-                    padding: 12px 22px;
-                    border-radius: 9px;
-                    font-size: 14px;
-                    font-weight: 700;
-                "
+                class="expense-edit-cancel"
             >
                 إلغاء
             </a>
@@ -333,15 +224,210 @@
 
 <style>
 
+    .expense-edit-page {
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 28px;
+        box-sizing: border-box;
+    }
+
+    .expense-edit-title {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .expense-edit-subtitle {
+        margin: 7px 0 0;
+        color: #6d5749;
+        font-size: 14px;
+    }
+
+    .expense-edit-card {
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .expense-edit-errors {
+        background: #fbeaea;
+        color: #a33a3a;
+        padding: 14px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        box-sizing: border-box;
+    }
+
+    .expense-edit-errors ul {
+        margin: 0;
+        padding-right: 20px;
+    }
+
+    .expense-edit-errors li {
+        margin-bottom: 5px;
+    }
+
+    .expense-edit-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .expense-edit-field {
+        min-width: 0;
+    }
+
+    .expense-edit-field label,
+    .expense-edit-notes label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .expense-edit-field input,
+    .expense-edit-field select,
+    .expense-edit-notes textarea {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        border: 1px solid #ddd0c1;
+        border-radius: 9px;
+        font-family: inherit;
+        outline: none;
+    }
+
+    .expense-edit-field select {
+        background: white;
+    }
+
+    .expense-edit-notes {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .expense-edit-notes textarea {
+        resize: vertical;
+    }
+
+    .expense-edit-actions {
+        margin-top: 25px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .expense-edit-save {
+        border: 0;
+        background: #8a6334;
+        color: white;
+        padding: 12px 22px;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .expense-edit-cancel {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #f6f0e7;
+        color: #6d5749;
+        text-decoration: none;
+        padding: 12px 22px;
+        border-radius: 9px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+
+    /* التابلت */
+
+    @media (max-width: 900px) {
+
+        .expense-edit-grid {
+            gap: 17px;
+        }
+
+    }
+
+
+    /* الموبايل */
+
     @media (max-width: 700px) {
 
-        .dashboard-card form > div {
-            grid-template-columns: 1fr !important;
+        .expense-edit-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .expense-edit-notes {
+            grid-column: auto;
+        }
+
+    }
+
+
+    @media (max-width: 480px) {
+
+        .expense-edit-page {
+            margin-bottom: 20px;
+        }
+
+        .expense-edit-title {
+            font-size: 24px;
+        }
+
+        .expense-edit-subtitle {
+            font-size: 13px;
+        }
+
+        .expense-edit-actions {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .expense-edit-save,
+        .expense-edit-cancel {
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .expense-edit-errors {
+            padding: 12px;
+            font-size: 13px;
+        }
+
+    }
+
+
+    @media (max-width: 360px) {
+
+        .expense-edit-title {
+            font-size: 22px;
+        }
+
+        .expense-edit-grid {
+            gap: 14px;
+        }
+
+        .expense-edit-field input,
+        .expense-edit-field select,
+        .expense-edit-notes textarea {
+            padding: 11px 10px;
         }
 
     }
 
 </style>
 
-@endsection
-
+ @endsection
